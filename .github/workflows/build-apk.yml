@@ -1,0 +1,62 @@
+name: Build Wafa Net APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Initialize Capacitor and add Android platform
+        run: |
+          if [ ! -f capacitor.config.json ] && [ ! -f capacitor.config.ts ]; then
+            npx cap init "وفا نت" "com.wafanet.ussd" --web-dir www
+          fi
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+
+      - name: Ensure READ_CONTACTS permission in AndroidManifest.xml
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if ! grep -q "android.permission.READ_CONTACTS" "$MANIFEST"; then
+            sed -i 's/<application/<uses-permission android:name="android.permission.READ_CONTACTS" \/>\n    <application/' "$MANIFEST"
+          fi
+
+      - name: Sync web assets and Capacitor plugins
+        run: npx cap sync android
+
+      - name: Build Debug APK
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wafa-net-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
