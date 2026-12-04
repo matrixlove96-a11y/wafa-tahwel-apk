@@ -1,0 +1,14 @@
+{
+  "name": "wafa-net-ussd",
+  "version": "1.0.0",
+  "description": "وفا نت - WAFA NET USSD Wallet Helper",
+  "scripts": {
+    "cap:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor-community/contacts": "^6.0.0"
+  }
+}
