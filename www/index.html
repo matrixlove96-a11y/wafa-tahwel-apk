@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>وفا نت - WAFA NET</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --jawwal: #27ae60;
+            --jawwal-dark: #1e8449;
+            --palpay: #8e44ad;
+            --bg: #f8f9fa;
+        }
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: var(--bg);
+            margin: 0;
+            padding: calc(15px + env(safe-area-inset-top)) 15px calc(20px + env(safe-area-inset-bottom));
+        }
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin: auto;
+            border: 1px solid #eee;
+        }
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .content { padding: 20px; }
+
+        .main-menu { display: flex; flex-direction: column; gap: 15px; }
+        .wallet-box {
+            border: 1px solid #e6ece8;
+            background: #fcfefd;
+            border-radius: 18px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .wallet-box-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+            color: var(--jawwal-dark);
+            font-size: 1rem;
+        }
+        .jawwal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .btn-sub {
+            padding: 13px 10px;
+            border-radius: 12px;
+            border: none;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            transition: transform 0.15s, opacity 0.2s;
+            box-shadow: 0 3px 10px rgba(39, 174, 96, 0.2);
+        }
+        .btn-sub:active { transform: scale(0.98); }
+        .btn-friend { background: var(--jawwal); }
+        .btn-merchant { background: var(--jawwal-dark); }
+        .btn-balance {
+            grid-column: 1 / -1;
+            background: #eafaf1;
+            color: var(--jawwal-dark);
+            border: 1.5px solid var(--jawwal);
+            box-shadow: none;
+        }
+
+        .btn-main {
+            padding: 18px;
+            border-radius: 15px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            transition: transform 0.15s, opacity 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-main:active { transform: scale(0.98); }
+        .pal-bg { background: var(--palpay); }
+
+        .logo-circle {
+            width: 26px;
+            height: 26px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+        .j-text { color: var(--jawwal); }
+        .p-text { color: var(--palpay); }
+
+        .pay-page { display: none; flex-direction: column; animation: fadeIn 0.3s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        label { display: block; margin-bottom: 8px; font-size: 0.95rem; color: #444; font-weight: 600; }
+        .optional-badge {
+            font-size: 0.78rem;
+            color: #777;
+            font-weight: normal;
+            margin-right: 4px;
+        }
+        .phone-input-container { display: flex; gap: 8px; margin-bottom: 15px; }
+        .phone-input-container input { margin-bottom: 0; flex: 1; direction: ltr; text-align: right; }
+        .contact-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 0 14px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .contact-btn:active { opacity: 0.85; }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus { border-color: var(--primary); }
+
+        .action-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .action-btn:active { opacity: 0.9; }
+
+        .back-btn {
+            background: #eee;
+            color: #555;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            width: fit-content;
+            font-weight: bold;
+        }
+
+        .history-section { margin-top: 25px; }
+        .history-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: block;
+            border-right: 4px solid var(--primary);
+            padding-right: 10px;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 14px;
+        }
+        .search-input {
+            width: 100%;
+            padding: 11px 38px 11px 36px;
+            margin-bottom: 0;
+            border: 1.5px solid #e2e6ea;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            background: #fcfcfd;
+        }
+        .search-input:focus {
+            border-color: var(--primary);
+            background: #fff;
+        }
+        .search-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.95rem;
+            pointer-events: none;
+            opacity: 0.65;
+        }
+        .clear-search-btn {
+            position: absolute;
+            left: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #eceff1;
+            color: #555;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .history-item {
+            background: #fff;
+            border: 1px solid #f0f0f0;
+            padding: 14px;
+            border-radius: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .item-jawwal { border-right: 6px solid var(--jawwal); }
+        .item-pal { border-right: 6px solid var(--palpay); }
+
+        .item-info {
+            min-width: 0;
+            flex: 1;
+        }
+        .recipient-name {
+            display: block;
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 4px;
+            word-break: break-word;
+        }
+        .phone-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+        .item-info b {
+            font-size: 1rem;
+            color: #222;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: embed;
+        }
+        .mini-action-btn {
+            background: #f0f4f8;
+            color: var(--primary);
+            border: 1px solid #d9e2ec;
+            border-radius: 8px;
+            padding: 3px 8px;
+            font-size: 0.74rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s, transform 0.12s;
+        }
+        .mini-action-btn:active { transform: scale(0.96); }
+        .refill-btn {
+            background: #eef6ff;
+            color: #1d5fa7;
+            border-color: #c7defa;
+        }
+        .copy-phone-btn.copied {
+            background: #eafaf1;
+            color: var(--jawwal-dark);
+            border-color: var(--jawwal);
+        }
+
+        .item-details {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            color: #888;
+            flex-wrap: wrap;
+        }
+
+        .mini-logo {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            color: white;
+            font-size: 0.65rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .bg-j { background: var(--jawwal); }
+        .bg-p { background: var(--palpay); }
+
+        .tag-jawwal { color: var(--jawwal); font-weight: bold; }
+        .tag-pal { color: var(--palpay); font-weight: bold; }
+
+        .right-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .amount-tag {
+            font-weight: bold;
+            font-size: 1.02rem;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+        .delete-btn {
+            background: #fff0f0;
+            color: #e74c3c;
+            border: 1px solid #ffcccc;
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="header">وفا نت - WAFA NET</div>
+    <div class="content">
+
+        <div id="mainPage" class="main-menu">
+            <div class="wallet-box">
+                <div class="wallet-box-title">
+                    <div class="logo-circle j-text" style="border:1px solid var(--jawwal);">J</div>
+                    <span>جوال بي - Jawwal Pay</span>
+                </div>
+                <div class="jawwal-actions">
+                    <button type="button" class="btn-sub btn-friend" onclick="openPayPage('jawwal_friend')">الدفع لصديق</button>
+                    <button type="button" class="btn-sub btn-merchant" onclick="openPayPage('jawwal_merchant')">الدفع لتاجر</button>
+                    <button type="button" class="btn-sub btn-balance" onclick="dialBalance()">فحص الرصيد (*110*3#)</button>
+                </div>
+            </div>
+
+            <button type="button" class="btn-main pal-bg" onclick="openPayPage('pal')">
+                <div class="logo-circle p-text">P</div> بال باي - PalPay
+            </button>
+
+            <div class="history-section">
+                <span class="history-title">آخر العمليات المحفوظة</span>
+                <div id="searchContainer" class="search-box" style="display:none;">
+                    <span class="search-icon">🔍</span>
+                    <input type="search" id="searchInput" class="search-input" placeholder="ابحث بالاسم، الرقم، أو المبلغ..." oninput="handleSearchInput()">
+                    <button type="button" id="clearSearchBtn" class="clear-search-btn" onclick="clearSearch()" title="مسح البحث">✕</button>
+                </div>
+                <div id="historyList"></div>
+            </div>
+        </div>
+
+        <div id="payPage" class="pay-page">
+            <button type="button" class="back-btn" onclick="goBack()">🏠 القائمة الرئيسية</button>
+            <h3 id="walletTitle" style="margin-top: 0; display: flex; align-items: center; gap: 10px;"></h3>
+
+            <label>اسم صاحب الرقم <span class="optional-badge">(اختياري)</span></label>
+            <input type="text" id="recipientName" maxlength="60" placeholder="مثال: أبو محمد / سوبرماركت...">
+
+            <label>رقم هاتف المستلم</label>
+            <div class="phone-input-container">
+                <input type="tel" id="targetPhone" inputmode="numeric" maxlength="10" placeholder="05xxxxxxxx">
+                <button type="button" class="contact-btn" onclick="pickContact()">📒 الأسماء</button>
+            </div>
+
+            <label>المبلغ (شيكل)</label>
+            <input type="number" id="amount" inputmode="decimal" min="1" step="any" placeholder="أدخل المبلغ">
+
+            <div id="pinSection">
+                <label>الرقم السري للمحفظة</label>
+                <input type="password" id="pin" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="****">
+            </div>
+
+            <button type="button" class="action-btn" onclick="generateUSSD()">تحويل وحفظ المعاملة</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentMode = '';
+    window.onload = displayHistory;
+
+    function normalizePhoneNumber(raw) {
+        if (!raw) return '';
+
+        let str = '';
+        if (typeof raw === 'object') {
+            str = raw.number || raw.value || raw.tel || raw.phone || Object.values(raw).find(v => typeof v === 'string' && /\d/.test(v)) || '';
+        } else {
+            str = String(raw);
+        }
+
+        str = str.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+                 .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+
+        let digits = str.replace(/\D/g, '');
+        if (!digits) return '';
+
+        if (digits.startsWith('00970')) digits = '0' + digits.slice(5);
+        else if (digits.startsWith('00972')) digits = '0' + digits.slice(5);
+        else if (digits.startsWith('970')) digits = '0' + digits.slice(3);
+        else if (digits.startsWith('972')) digits = '0' + digits.slice(3);
+
+        if (digits.length === 9 && digits.startsWith('5')) {
+            digits = '0' + digits;
+        }
+        if (digits.startsWith('005')) {
+            digits = digits.slice(1);
+        }
+
+        return digits;
+    }
+
+    function escapeHtml(text) {
+        return String(text || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    async function pickContact() {
+        try {
+            const capContacts = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Contacts;
+            if (capContacts && typeof capContacts.pickContact === 'function') {
+                const perm = await capContacts.requestPermissions();
+                if (perm && perm.contacts !== 'granted') {
+                    alert("يرجى السماح بصلاحية الوصول لجهات الاتصال من إعدادات التطبيق.");
+                    return;
+                }
+                const result = await capContacts.pickContact({
+                    projection: { name: true, phones: true }
+                });
+                const contact = result && result.contact;
+                const phones = contact && contact.phones;
+                const extractedPhone = phones && phones.length > 0 ? normalizePhoneNumber(phones[0]) : '';
+                if (extractedPhone) {
+                    document.getElementById('targetPhone').value = extractedPhone;
+                } else {
+                    alert("لم يتم العثور على رقم هاتف في جهة الاتصال المختارة.");
+                }
+                const displayName = contact && contact.name && (contact.name.display || contact.name.given);
+                if (displayName && !document.getElementById('recipientName').value.trim()) {
+                    document.getElementById('recipientName').value = displayName;
+                }
+                return;
+            }
+
+            if (navigator.contacts && typeof navigator.contacts.select === 'function') {
+                const contacts = await navigator.contacts.select(['name', 'tel'], { multiple: false });
+                if (!contacts || !contacts.length) return;
+
+                const picked = contacts[0];
+                const rawName = Array.isArray(picked.name) && picked.name.length ? picked.name[0] : picked.name;
+                if (rawName && !document.getElementById('recipientName').value.trim()) {
+                    document.getElementById('recipientName').value = String(rawName);
+                }
+
+                let normalizedPhone = '';
+                const telList = Array.isArray(picked.tel) ? picked.tel : (picked.tel ? [picked.tel] : []);
+                for (const item of telList) {
+                    const candidate = normalizePhoneNumber(item);
+                    if (candidate) {
+                        normalizedPhone = candidate;
+                        break;
+                    }
+                }
+
+                if (normalizedPhone) {
+                    document.getElementById('targetPhone').value = normalizedPhone;
+                } else {
+                    alert("النظام لم يمرر رقم الهاتف ضمن البيانات. يمكنك إدخاله يدوياً.");
+                }
+                return;
+            }
+
+            alert("ميزة اختيار الأسماء غير مدعومة في هذا المتصفح، يرجى كتابة الرقم يدويًا.");
+        } catch (ex) {
+            alert("تعذر قراءة جهة الاتصال: " + (ex && ex.message ? ex.message : "خطأ"));
+        }
+    }
+
+    function openPayPage(mode, prefillData = null) {
+        currentMode = mode;
+        document.getElementById('mainPage').style.display = 'none';
+        document.getElementById('payPage').style.display = 'flex';
+        const title = document.getElementById('walletTitle');
+        const pinSect = document.getElementById('pinSection');
+
+        if (mode === 'jawwal_friend') {
+            title.innerHTML = `<div class="logo-circle" style="background:var(--jawwal); color:white;">J</div> جوال بي - الدفع لصديق`;
+            title.style.color = "var(--jawwal)";
+            pinSect.style.display = 'block';
+        } else if (mode === 'jawwal_merchant') {
+            title.innerHTML = `<div class="logo-circle" style="background:var(--jawwal-dark); color:white;">J</div> جوال بي - الدفع لتاجر`;
+            title.style.color = "var(--jawwal-dark)";
+            pinSect.style.display = 'block';
+        } else {
+            title.innerHTML = `<div class="logo-circle" style="background:var(--palpay); color:white;">P</div> بال باي`;
+            title.style.color = "var(--palpay)";
+            pinSect.style.display = 'none';
+        }
+
+        if (prefillData) {
+            document.getElementById('recipientName').value = prefillData.name || '';
+            document.getElementById('targetPhone').value = normalizePhoneNumber(prefillData.phone || '');
+            document.getElementById('amount').value = '';
+            document.getElementById('pin').value = '';
+        }
+    }
+
+    function refillFromHistory(id) {
+        const history = JSON.parse(localStorage.getItem('wafa_history')) || [];
+        const item = history.find(entry => String(entry.id) === String(id));
+        if (!item) return;
+
+        let targetMode = 'jawwal_friend';
+        if (item.wallet === 'pal') {
+            targetMode = 'pal';
+        } else if (item.mode === 'jawwal_merchant' || (item.labelName && item.labelName.includes('تاجر'))) {
+            targetMode = 'jawwal_merchant';
+        }
+
+        openPayPage(targetMode, {
+            name: item.name || '',
+            phone: item.phone || ''
+        });
+    }
+
+    function goBack() {
+        document.getElementById('pin').value = '';
+        document.getElementById('mainPage').style.display = 'flex';
+        document.getElementById('payPage').style.display = 'none';
+    }
+
+    function dialCode(ussd) {
+        window.location.href = "tel:" + ussd.replace(/#/g, encodeURIComponent("#"));
+    }
+
+    function dialBalance() {
+        dialCode("*110*3#");
+    }
+
+    function generateUSSD() {
+        const name = document.getElementById('recipientName').value.trim();
+        const phone = normalizePhoneNumber(document.getElementById('targetPhone').value.trim());
+        const amt = document.getElementById('amount').value.trim();
+        const pinCode = document.getElementById('pin').value.trim();
+
+        if (!phone || !amt || Number(amt) <= 0) {
+            alert("يرجى إدخال رقم هاتف ومبلغ صحيحين");
+            return;
+        }
+        if ((currentMode === 'jawwal_friend' || currentMode === 'jawwal_merchant') && !pinCode) {
+            alert("يرجى إدخال الرقم السري لمحفظة جوال بي");
+            return;
+        }
+
+        let ussd = '';
+        let walletKey = 'jawwal';
+        let labelName = 'جوال بي';
+
+        if (currentMode === 'jawwal_friend') {
+            ussd = `*110*1*${phone}*${amt}*${pinCode}#`;
+            walletKey = 'jawwal';
+            labelName = 'جوال بي (صديق)';
+        } else if (currentMode === 'jawwal_merchant') {
+            ussd = `*110*2*${phone}*${amt}*${pinCode}#`;
+            walletKey = 'jawwal';
+            labelName = 'جوال بي (تاجر)';
+        } else {
+            ussd = `*370*1*1*${phone}*${amt}#`;
+            walletKey = 'pal';
+            labelName = 'بال باي';
+        }
+
+        saveTransfer(walletKey, currentMode, labelName, name, phone, amt);
+        document.getElementById('pin').value = '';
+        dialCode(ussd);
+    }
+
+    function saveTransfer(wallet, mode, labelName, name, phone, amt) {
+        let history = JSON.parse(localStorage.getItem('wafa_history')) || [];
+        const now = new Date();
+
+        let hours = now.getHours();
+        const ampm = hours >= 12 ? 'م' : 'ص';
+        hours = hours % 12;
+        hours = hours ? hours : 12;
+        const timeStr = hours + ":" + (now.getMinutes() < 10 ? '0' : '') + now.getMinutes() + " " + ampm;
+
+        history.unshift({
+            id: Date.now(),
+            wallet,
+            mode,
+            labelName,
+            name,
+            phone,
+            amount: amt,
+            d: now.getDate(),
+            m: now.getMonth() + 1,
+            y: now.getFullYear(),
+            time: timeStr
+        });
+        localStorage.setItem('wafa_history', JSON.stringify(history));
+        displayHistory();
+    }
+
+    function handleSearchInput() {
+        const input = document.getElementById('searchInput');
+        const clearBtn = document.getElementById('clearSearchBtn');
+        clearBtn.style.display = input.value.trim() ? 'flex' : 'none';
+        displayHistory();
+    }
+
+    function clearSearch() {
+        const input = document.getElementById('searchInput');
+        input.value = '';
+        document.getElementById('clearSearchBtn').style.display = 'none';
+        displayHistory();
+        input.focus();
+    }
+
+    async function copyPhoneNumber(phone, btnEl) {
+        const cleanPhone = String(phone || '').trim();
+        if (!cleanPhone) return;
+
+        let copied = false;
+        try {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                await navigator.clipboard.writeText(cleanPhone);
+                copied = true;
+            }
+        } catch (_) {
+            copied = false;
+        }
+
+        if (!copied) {
+            try {
+                const tempInput = document.createElement('input');
+                tempInput.value = cleanPhone;
+                tempInput.setAttribute('readonly', '');
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                tempInput.setSelectionRange(0, cleanPhone.length);
+                copied = document.execCommand('copy');
+                document.body.removeChild(tempInput);
+            } catch (_) {
+                copied = false;
+            }
+        }
+
+        if (copied && btnEl) {
+            const originalText = btnEl.dataset.origText || '📋 نسخ';
+            btnEl.dataset.origText = originalText;
+            btnEl.textContent = 'تم النسخ ✓';
+            btnEl.classList.add('copied');
+            setTimeout(() => {
+                btnEl.textContent = originalText;
+                btnEl.classList.remove('copied');
+            }, 1400);
+        } else {
+            alert("الرقم: " + cleanPhone);
+        }
+    }
+
+    function displayHistory() {
+        const list = document.getElementById('historyList');
+        const searchContainer = document.getElementById('searchContainer');
+        const searchInput = document.getElementById('searchInput');
+        const history = JSON.parse(localStorage.getItem('wafa_history')) || [];
+
+        if (history.length === 0) {
+            searchContainer.style.display = 'none';
+            list.innerHTML = "<p style='text-align:center; color:#999;'>السجل فارغ</p>";
+            return;
+        }
+
+        searchContainer.style.display = 'block';
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+
+        const filtered = query
+            ? history.filter(item => {
+                const nameMatch = (item.name || '').toLowerCase().includes(query);
+                const phoneMatch = (item.phone || '').toLowerCase().includes(query);
+                const amountMatch = String(item.amount || '').toLowerCase().includes(query);
+                const walletMatch = (item.labelName || '').toLowerCase().includes(query);
+                return nameMatch || phoneMatch || amountMatch || walletMatch;
+            })
+            : history;
+
+        if (filtered.length === 0) {
+            list.innerHTML = "<p style='text-align:center; color:#999;'>لا توجد نتائج مطابقة للبحث</p>";
+            return;
+        }
+
+        list.innerHTML = filtered.map(item => {
+            const isJawwal = item.wallet === 'jawwal';
+            const tagClass = isJawwal ? 'tag-jawwal' : 'tag-pal';
+            const miniBg = isJawwal ? 'bg-j' : 'bg-p';
+            const letter = isJawwal ? 'J' : 'P';
+            const name = item.labelName || (isJawwal ? 'جوال بي' : 'بال باي');
+            const ownerHtml = item.name
+                ? `<span class="recipient-name">${escapeHtml(item.name)}</span>`
+                : '';
+
+            return `
+            <div class="history-item ${isJawwal ? 'item-jawwal' : 'item-pal'}">
+                <div class="item-info">
+                    ${ownerHtml}
+                    <div class="phone-row">
+                        <b>${escapeHtml(item.phone)}</b>
+                        <button type="button" class="mini-action-btn copy-phone-btn" onclick="copyPhoneNumber('${escapeHtml(item.phone)}', this)">📋 نسخ</button>
+                        <button type="button" class="mini-action-btn refill-btn" onclick="refillFromHistory('${escapeHtml(item.id)}')">↩ تعبئة</button>
+                    </div>
+                    <div class="item-details">
+                        <div class="mini-logo ${miniBg}">${letter}</div>
+                        <span class="${tagClass}">${escapeHtml(name)}</span>
+                        <span>|</span>
+                        <span>${escapeHtml(item.time)}</span>
+                        <span>|</span>
+                        <span>${item.d || '--'}/${item.m || '--'}/${item.y || '----'}</span>
+                    </div>
+                </div>
+                <div class="right-actions">
+                    <div class="amount-tag">${escapeHtml(item.amount)} شيكل</div>
+                    <button type="button" class="delete-btn" onclick="deleteEntry(${item.id})">✕</button>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function deleteEntry(id) {
+        if (confirm("حذف هذه العملية؟")) {
+            let history = JSON.parse(localStorage.getItem('wafa_history')) || [];
+            history = history.filter(item => item.id !== id);
+            localStorage.setItem('wafa_history', JSON.stringify(history));
+            displayHistory();
+        }
+    }
+</script>
+
+</body>
+</html>
