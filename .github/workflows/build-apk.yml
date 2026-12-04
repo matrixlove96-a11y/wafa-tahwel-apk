@@ -30,7 +30,7 @@ jobs:
         uses: android-actions/setup-android@v3
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --no-audit --no-fund
 
       - name: Create capacitor config and add Android platform
         run: |
@@ -52,12 +52,20 @@ jobs:
             sed -i 's/<application/<uses-permission android:name="android.permission.READ_CONTACTS" \/>\n    <application/' "$MANIFEST"
           fi
 
+      - name: Align Android SDK versions in variables.gradle
+        run: |
+          VARS="android/variables.gradle"
+          if [ -f "$VARS" ]; then
+            sed -i 's/compileSdkVersion = [0-9]*/compileSdkVersion = 34/' "$VARS"
+            sed -i 's/targetSdkVersion = [0-9]*/targetSdkVersion = 34/' "$VARS"
+          fi
+
       - name: Sync web assets and Capacitor plugins
         run: npx cap sync android
 
       - name: Build Debug APK
         working-directory: android
-        run: chmod +x gradlew && ./gradlew assembleDebug --stacktrace
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
